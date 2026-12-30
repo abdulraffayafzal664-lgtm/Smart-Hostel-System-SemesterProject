@@ -9,7 +9,7 @@ try { $conn = Database::getInstance()->connection(); }
 catch (Throwable $ex) {
     error_log("Database connection failed: " . $ex->getMessage());
     http_response_code(500);
-    die("Database connection failed. Check the application logs and database settings.");
+    die(getenv("APP_ENV") === "production" ? "Service unavailable." : "Database connection failed. Check the application logs and database settings.");
 }
 
 const MEALS = ["Breakfast", "Lunch", "Dinner"];

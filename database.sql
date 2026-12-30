@@ -38,6 +38,16 @@ CREATE TABLE IF NOT EXISTS meal_bookings (
   FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS complaints (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  category ENUM('Maintenance','Cleanliness','Mess','Electricity','Other') NOT NULL,
+  description VARCHAR(500) NOT NULL,
+  status ENUM('Pending','In Progress','Resolved') NOT NULL DEFAULT 'Pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 
 INSERT IGNORE INTO meal_settings VALUES
 ('Breakfast','08:00:00',12,80.00),
